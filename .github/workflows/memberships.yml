@@ -41,7 +41,7 @@ jobs:
 
       - name: Check subscriptions with Apple
         env:
-          CLOUDKIT_KEY_ID: ${{ secrets.CLOUDKIT_KEY_ID }}
+          CLOUDKIT_KEY_ID: ${{ vars.CLOUDKIT_KEY_ID || secrets.CLOUDKIT_KEY_ID }}
           CLOUDKIT_PRIVATE_KEY: ${{ secrets.CLOUDKIT_PRIVATE_KEY }}
           CLOUDKIT_ENVIRONMENT: ${{ vars.CLOUDKIT_ENVIRONMENT }}
           APPSTORE_KEY_ID: ${{ secrets.APPSTORE_KEY_ID }}
