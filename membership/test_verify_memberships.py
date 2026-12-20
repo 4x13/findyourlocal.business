@@ -74,5 +74,31 @@ class MembershipRules(unittest.TestCase):
         self.assertFalse(vm.owner_matches(RECORD, None))
 
 
+class AppleLookup(unittest.TestCase):
+    def test_unreleased_app_falls_back_to_sandbox(self):
+        calls = []
+        def fake(url, headers=None, **_):
+            calls.append(url)
+            if "sandbox" in url:
+                return {"bundleId": vm.BUNDLE_ID, "data": []}
+            raise vm.HTTPError(401, "")
+        original, vm.request = vm.request, fake
+        try:
+            self.assertEqual(vm.subscription_status("123", "token"), {"bundleId": vm.BUNDLE_ID, "data": []})
+        finally:
+            vm.request = original
+        self.assertEqual(len(calls), 2)
+
+    def test_sandbox_401_is_an_error(self):
+        def fake(url, headers=None, **_):
+            raise vm.HTTPError(401, "")
+        original, vm.request = vm.request, fake
+        try:
+            with self.assertRaises(vm.HTTPError):
+                vm.subscription_status("123", "token")
+        finally:
+            vm.request = original
+
+
 if __name__ == "__main__":
     unittest.main()

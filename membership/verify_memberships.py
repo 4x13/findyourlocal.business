@@ -197,7 +197,9 @@ def subscription_status(transaction_id: str, token: str) -> dict | None:
             return request(f"https://{host}/inApps/v1/subscriptions/{transaction_id}",
                            headers={"Authorization": f"Bearer {token}"})
         except HTTPError as error:
-            if error.status in (400, 404):
+            # Production answers 401 until the app is released, so a TestFlight purchase
+            # is only found in the sandbox. Move on to the sandbox in those cases.
+            if error.status in (400, 404) or (error.status == 401 and "sandbox" not in host):
                 continue
             raise
     return None
