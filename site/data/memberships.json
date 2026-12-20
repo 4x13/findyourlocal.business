@@ -1,5 +1,10 @@
 {
-  "generatedAt": "2026-12-20T07:09:41Z",
+  "generatedAt": "2026-12-20T22:09:16Z",
   "environment": "production",
-  "businesses": {}
+  "businesses": {
+    "business_bb49f710bb6bfba03241360906d42bff": {
+      "activeUntil": "2027-12-31T00:00:00Z",
+      "plan": "demo"
+    }
+  }
 }
