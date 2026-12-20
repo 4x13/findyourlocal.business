@@ -53,6 +53,8 @@ GRACE_HOURS = 24
 
 ROOT = Path(__file__).resolve().parents[1]
 OUTPUT = ROOT / "site" / "data" / "memberships.json"
+# Our own demo businesses (for App Review), listed by the repo owner instead of paid through Apple.
+DEMO = Path(__file__).resolve().parent / "demo-businesses.json"
 
 
 # ---- Shared rules (tested in test_verify_memberships.py) ------------------------------------
@@ -207,6 +209,16 @@ def subscription_status(transaction_id: str, token: str) -> dict | None:
 
 # ---- Main ----------------------------------------------------------------------------------
 
+def demo_memberships(now: dt.datetime) -> dict:
+    """Entries from demo-businesses.json whose activeUntil is still in the future."""
+    try:
+        listed = json.loads(DEMO.read_text()).get("businesses", {})
+    except (OSError, ValueError):
+        return {}
+    return {name: entry for name, entry in listed.items()
+            if dt.datetime.fromisoformat(entry["activeUntil"].replace("Z", "+00:00")) > now}
+
+
 def load_previous() -> dict:
     try:
         return json.loads(OUTPUT.read_text())
@@ -255,6 +267,9 @@ def main() -> int:
         if membership:
             active[name] = membership
             claimed[tx_id] = name
+
+    for name, entry in demo_memberships(now).items():
+        active.setdefault(name, entry)
 
     document = {
         "environment": environment,

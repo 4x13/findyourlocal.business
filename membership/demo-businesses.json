@@ -1,0 +1,6 @@
+{
+  "_comment": "Businesses that stay on the membership list without a subscription: our own demo business for App Review. Only the repo owner can change this file.",
+  "businesses": {
+    "business_bb49f710bb6bfba03241360906d42bff": {"activeUntil": "2027-12-31T00:00:00Z", "plan": "demo"}
+  }
+}

@@ -100,5 +100,19 @@ class AppleLookup(unittest.TestCase):
             vm.request = original
 
 
+class DemoBusinesses(unittest.TestCase):
+    def test_future_demo_entries_are_kept_and_past_ones_dropped(self):
+        import tempfile, pathlib
+        f = pathlib.Path(tempfile.mkdtemp()) / "demo.json"
+        f.write_text(json.dumps({"businesses": {
+            "business_a": {"activeUntil": "2999-01-01T00:00:00Z", "plan": "demo"},
+            "business_b": {"activeUntil": "2000-01-01T00:00:00Z", "plan": "demo"}}}))
+        original, vm.DEMO = vm.DEMO, f
+        try:
+            self.assertEqual(list(vm.demo_memberships(dt.datetime.now(dt.timezone.utc))), ["business_a"])
+        finally:
+            vm.DEMO = original
+
+
 if __name__ == "__main__":
     unittest.main()
