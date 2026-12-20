@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Local Businesses – Specials and deals near you</title>
+  <meta name="description" content="Specials, daily deals, events and news from local businesses, by zip code.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <div class="wrap">
+      <h1>Local Businesses</h1>
+      <p class="tagline">Specials, daily deals and news from businesses near you.</p>
+      <form id="zip-form" class="zip-form" autocomplete="off">
+        <label for="zip-input" class="visually-hidden">Zip code</label>
+        <input id="zip-input" inputmode="numeric" pattern="[0-9]{5}" maxlength="5" placeholder="Add a zip code" required>
+        <button type="submit">Add</button>
+      </form>
+      <ul id="zip-list" class="zip-list" aria-label="Zip codes you follow"></ul>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <nav id="kind-filter" class="chips" aria-label="Filter by type"></nav>
+    <p id="status" class="status" role="status"></p>
+    <section id="feed" class="feed" aria-live="polite"></section>
+  </main>
+
+  <footer class="wrap foot">
+    <p>Get the <strong>Local Businesses</strong> app for iPhone, iPad and Mac. Own a business? Post your specials with <strong>Local Businesses for Business</strong>.</p>
+    <p><a href="https://asheriogroup.com/local-businesses-privacy">Privacy Policy</a></p>
+  </footer>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+  <script src="https://cdn.apple-cloudkit.com/ck/2/cloudkit.js" async onload="window.startLocalBusinesses()"></script>
+</body>
+</html>
